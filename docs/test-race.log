@@ -1,0 +1,7 @@
+?   	example.com/go-trust/internal/collector	[no test files]
+?   	example.com/go-trust/internal/model	[no test files]
+?   	example.com/go-trust/internal/report	[no test files]
+ok  	example.com/go-trust/cmd/go-trust	1.109s
+ok  	example.com/go-trust/internal/analyzer	1.180s
+ok  	example.com/go-trust/internal/diff	1.018s
+ok  	example.com/go-trust/internal/policy	1.010s

@@ -1,0 +1,474 @@
+?   	example.com/go-trust/internal/collector	[no test files]
+?   	example.com/go-trust/internal/model	[no test files]
+?   	example.com/go-trust/internal/report	[no test files]
+=== RUN   TestCLIExitCodes
+{
+  "before": "/mnt/data/go-trust-prototype/fixtures/scenarios/unchanged/before",
+  "after": "/mnt/data/go-trust-prototype/fixtures/scenarios/unchanged/after",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "updated": 0,
+    "replacement_changes": 0,
+    "requirement_changes": 0,
+    "denied": 0,
+    "unknown": 0,
+    "allowed": 0
+  },
+  "changes": [],
+  "findings": []
+}
+{
+  "before": "/mnt/data/go-trust-prototype/fixtures/scenarios/safe-update/before",
+  "after": "/mnt/data/go-trust-prototype/fixtures/scenarios/safe-update/after",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "updated": 1,
+    "replacement_changes": 1,
+    "requirement_changes": 0,
+    "denied": 0,
+    "unknown": 0,
+    "allowed": 1
+  },
+  "changes": [
+    {
+      "type": "updated",
+      "path": "corp.test/auth",
+      "before": {
+        "path": "corp.test/auth",
+        "version": "v1.0.0",
+        "replace": {
+          "path": "../../../modules/auth-v1"
+        }
+      },
+      "after": {
+        "path": "corp.test/auth",
+        "version": "v1.1.0",
+        "replace": {
+          "path": "../../../modules/auth-v2safe"
+        }
+      }
+    },
+    {
+      "type": "replacement_changed",
+      "path": "corp.test/auth",
+      "before": {
+        "path": "corp.test/auth",
+        "version": "v1.0.0",
+        "replace": {
+          "path": "../../../modules/auth-v1"
+        }
+      },
+      "after": {
+        "path": "corp.test/auth",
+        "version": "v1.1.0",
+        "replace": {
+          "path": "../../../modules/auth-v2safe"
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "rule": "trusted-module",
+      "status": "ALLOWED",
+      "module": "corp.test/auth",
+      "version": "v1.1.0",
+      "details": "Модуль соответствует проверенным правилам политики",
+      "chain": [
+        "demo.test/app",
+        "corp.test/auth"
+      ]
+    }
+  ]
+}
+{
+  "before": "/mnt/data/go-trust-prototype/fixtures/scenarios/transitive-denied/before",
+  "after": "/mnt/data/go-trust-prototype/fixtures/scenarios/transitive-denied/after",
+  "summary": {
+    "added": 1,
+    "removed": 0,
+    "updated": 1,
+    "replacement_changes": 1,
+    "requirement_changes": 0,
+    "denied": 1,
+    "unknown": 0,
+    "allowed": 1
+  },
+  "changes": [
+    {
+      "type": "updated",
+      "path": "corp.test/auth",
+      "before": {
+        "path": "corp.test/auth",
+        "version": "v1.0.0",
+        "replace": {
+          "path": "../../../modules/auth-v1"
+        }
+      },
+      "after": {
+        "path": "corp.test/auth",
+        "version": "v1.1.0",
+        "replace": {
+          "path": "../../../modules/auth-v2bad"
+        }
+      }
+    },
+    {
+      "type": "replacement_changed",
+      "path": "corp.test/auth",
+      "before": {
+        "path": "corp.test/auth",
+        "version": "v1.0.0",
+        "replace": {
+          "path": "../../../modules/auth-v1"
+        }
+      },
+      "after": {
+        "path": "corp.test/auth",
+        "version": "v1.1.0",
+        "replace": {
+          "path": "../../../modules/auth-v2bad"
+        }
+      }
+    },
+    {
+      "type": "added",
+      "path": "evil.test/collector",
+      "after": {
+        "path": "evil.test/collector",
+        "version": "v0.1.0",
+        "replace": {
+          "path": "../../../modules/evil"
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "rule": "denied-module",
+      "status": "DENIED",
+      "module": "evil.test/collector",
+      "version": "v0.1.0",
+      "details": "Путь модуля запрещён политикой",
+      "chain": [
+        "demo.test/app",
+        "corp.test/auth",
+        "evil.test/collector"
+      ]
+    },
+    {
+      "rule": "trusted-module",
+      "status": "ALLOWED",
+      "module": "corp.test/auth",
+      "version": "v1.1.0",
+      "details": "Модуль соответствует проверенным правилам политики",
+      "chain": [
+        "demo.test/app",
+        "corp.test/auth"
+      ]
+    }
+  ]
+}
+{
+  "before": "/mnt/data/go-trust-prototype/fixtures/scenarios/unknown-module/before",
+  "after": "/mnt/data/go-trust-prototype/fixtures/scenarios/unknown-module/after",
+  "summary": {
+    "added": 1,
+    "removed": 0,
+    "updated": 1,
+    "replacement_changes": 1,
+    "requirement_changes": 0,
+    "denied": 0,
+    "unknown": 1,
+    "allowed": 1
+  },
+  "changes": [
+    {
+      "type": "updated",
+      "path": "corp.test/auth",
+      "before": {
+        "path": "corp.test/auth",
+        "version": "v1.0.0",
+        "replace": {
+          "path": "../../../modules/auth-v1"
+        }
+      },
+      "after": {
+        "path": "corp.test/auth",
+        "version": "v1.1.0",
+        "replace": {
+          "path": "../../../modules/auth-v2partner"
+        }
+      }
+    },
+    {
+      "type": "replacement_changed",
+      "path": "corp.test/auth",
+      "before": {
+        "path": "corp.test/auth",
+        "version": "v1.0.0",
+        "replace": {
+          "path": "../../../modules/auth-v1"
+        }
+      },
+      "after": {
+        "path": "corp.test/auth",
+        "version": "v1.1.0",
+        "replace": {
+          "path": "../../../modules/auth-v2partner"
+        }
+      }
+    },
+    {
+      "type": "added",
+      "path": "partner.test/telemetry",
+      "after": {
+        "path": "partner.test/telemetry",
+        "version": "v0.1.0",
+        "replace": {
+          "path": "../../../modules/telemetry"
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "rule": "unapproved-module",
+      "status": "UNKNOWN",
+      "module": "partner.test/telemetry",
+      "version": "v0.1.0",
+      "details": "Модуль не включён в список разрешённых и не запрещён явно",
+      "chain": [
+        "demo.test/app",
+        "corp.test/auth",
+        "partner.test/telemetry"
+      ]
+    },
+    {
+      "rule": "trusted-module",
+      "status": "ALLOWED",
+      "module": "corp.test/auth",
+      "version": "v1.1.0",
+      "details": "Модуль соответствует проверенным правилам политики",
+      "chain": [
+        "demo.test/app",
+        "corp.test/auth"
+      ]
+    }
+  ]
+}
+{
+  "before": "/mnt/data/go-trust-prototype/fixtures/scenarios/unknown-module/before",
+  "after": "/mnt/data/go-trust-prototype/fixtures/scenarios/unknown-module/after",
+  "summary": {
+    "added": 1,
+    "removed": 0,
+    "updated": 1,
+    "replacement_changes": 1,
+    "requirement_changes": 0,
+    "denied": 0,
+    "unknown": 1,
+    "allowed": 1
+  },
+  "changes": [
+    {
+      "type": "updated",
+      "path": "corp.test/auth",
+      "before": {
+        "path": "corp.test/auth",
+        "version": "v1.0.0",
+        "replace": {
+          "path": "../../../modules/auth-v1"
+        }
+      },
+      "after": {
+        "path": "corp.test/auth",
+        "version": "v1.1.0",
+        "replace": {
+          "path": "../../../modules/auth-v2partner"
+        }
+      }
+    },
+    {
+      "type": "replacement_changed",
+      "path": "corp.test/auth",
+      "before": {
+        "path": "corp.test/auth",
+        "version": "v1.0.0",
+        "replace": {
+          "path": "../../../modules/auth-v1"
+        }
+      },
+      "after": {
+        "path": "corp.test/auth",
+        "version": "v1.1.0",
+        "replace": {
+          "path": "../../../modules/auth-v2partner"
+        }
+      }
+    },
+    {
+      "type": "added",
+      "path": "partner.test/telemetry",
+      "after": {
+        "path": "partner.test/telemetry",
+        "version": "v0.1.0",
+        "replace": {
+          "path": "../../../modules/telemetry"
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "rule": "unapproved-module",
+      "status": "UNKNOWN",
+      "module": "partner.test/telemetry",
+      "version": "v0.1.0",
+      "details": "Модуль не включён в список разрешённых и не запрещён явно",
+      "chain": [
+        "demo.test/app",
+        "corp.test/auth",
+        "partner.test/telemetry"
+      ]
+    },
+    {
+      "rule": "trusted-module",
+      "status": "ALLOWED",
+      "module": "corp.test/auth",
+      "version": "v1.1.0",
+      "details": "Модуль соответствует проверенным правилам политики",
+      "chain": [
+        "demo.test/app",
+        "corp.test/auth"
+      ]
+    }
+  ]
+}
+{
+  "before": "/mnt/data/go-trust-prototype/fixtures/scenarios/unknown-module/before",
+  "after": "/mnt/data/go-trust-prototype/fixtures/scenarios/unknown-module/after",
+  "summary": {
+    "added": 1,
+    "removed": 0,
+    "updated": 1,
+    "replacement_changes": 1,
+    "requirement_changes": 0,
+    "denied": 0,
+    "unknown": 1,
+    "allowed": 1
+  },
+  "changes": [
+    {
+      "type": "updated",
+      "path": "corp.test/auth",
+      "before": {
+        "path": "corp.test/auth",
+        "version": "v1.0.0",
+        "replace": {
+          "path": "../../../modules/auth-v1"
+        }
+      },
+      "after": {
+        "path": "corp.test/auth",
+        "version": "v1.1.0",
+        "replace": {
+          "path": "../../../modules/auth-v2partner"
+        }
+      }
+    },
+    {
+      "type": "replacement_changed",
+      "path": "corp.test/auth",
+      "before": {
+        "path": "corp.test/auth",
+        "version": "v1.0.0",
+        "replace": {
+          "path": "../../../modules/auth-v1"
+        }
+      },
+      "after": {
+        "path": "corp.test/auth",
+        "version": "v1.1.0",
+        "replace": {
+          "path": "../../../modules/auth-v2partner"
+        }
+      }
+    },
+    {
+      "type": "added",
+      "path": "partner.test/telemetry",
+      "after": {
+        "path": "partner.test/telemetry",
+        "version": "v0.1.0",
+        "replace": {
+          "path": "../../../modules/telemetry"
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "rule": "unapproved-module",
+      "status": "UNKNOWN",
+      "module": "partner.test/telemetry",
+      "version": "v0.1.0",
+      "details": "Модуль не включён в список разрешённых и не запрещён явно",
+      "chain": [
+        "demo.test/app",
+        "corp.test/auth",
+        "partner.test/telemetry"
+      ]
+    },
+    {
+      "rule": "trusted-module",
+      "status": "ALLOWED",
+      "module": "corp.test/auth",
+      "version": "v1.1.0",
+      "details": "Модуль соответствует проверенным правилам политики",
+      "chain": [
+        "demo.test/app",
+        "corp.test/auth"
+      ]
+    }
+  ]
+}
+--- PASS: TestCLIExitCodes (0.11s)
+PASS
+ok  	example.com/go-trust/cmd/go-trust	0.114s
+=== RUN   TestEndToEndLocalProjects
+=== PAUSE TestEndToEndLocalProjects
+=== RUN   TestFindChainUnreachable
+--- PASS: TestFindChainUnreachable (0.01s)
+=== CONT  TestEndToEndLocalProjects
+=== RUN   TestEndToEndLocalProjects/unchanged
+=== RUN   TestEndToEndLocalProjects/safe-update
+=== RUN   TestEndToEndLocalProjects/transitive-denied
+=== RUN   TestEndToEndLocalProjects/replace-hijack
+=== RUN   TestEndToEndLocalProjects/unapproved-version
+=== RUN   TestEndToEndLocalProjects/unknown-module
+=== RUN   TestEndToEndLocalProjects/requirements-rewrite
+--- PASS: TestEndToEndLocalProjects (0.12s)
+    --- PASS: TestEndToEndLocalProjects/unchanged (0.02s)
+    --- PASS: TestEndToEndLocalProjects/safe-update (0.02s)
+    --- PASS: TestEndToEndLocalProjects/transitive-denied (0.01s)
+    --- PASS: TestEndToEndLocalProjects/replace-hijack (0.02s)
+    --- PASS: TestEndToEndLocalProjects/unapproved-version (0.02s)
+    --- PASS: TestEndToEndLocalProjects/unknown-module (0.02s)
+    --- PASS: TestEndToEndLocalProjects/requirements-rewrite (0.02s)
+PASS
+ok  	example.com/go-trust/internal/analyzer	0.129s
+=== RUN   TestCompareUpdatedAndReplacement
+--- PASS: TestCompareUpdatedAndReplacement (0.00s)
+=== RUN   TestCompareRequirementGraphChangesWithoutVersionUpdate
+--- PASS: TestCompareRequirementGraphChangesWithoutVersionUpdate (0.00s)
+PASS
+ok  	example.com/go-trust/internal/diff	0.004s
+=== RUN   TestMatch
+--- PASS: TestMatch (0.00s)
+=== RUN   TestApprovedVersionsOverlap
+--- PASS: TestApprovedVersionsOverlap (0.00s)
+PASS
+ok  	example.com/go-trust/internal/policy	0.002s

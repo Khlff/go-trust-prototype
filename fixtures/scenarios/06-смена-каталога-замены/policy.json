@@ -1,0 +1,11 @@
+{
+  "allowed_modules": [
+    "corp.test/*"
+  ],
+  "denied_modules": [
+    "evil.test/*"
+  ],
+  "approved_versions": {},
+  "allow_local_replacements": true,
+  "deny_changed_replacements": true
+}

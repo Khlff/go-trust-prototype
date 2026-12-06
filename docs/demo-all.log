@@ -1,0 +1,68 @@
+========== replace-hijack ==========
+GO-TRUST | сравнение зависимостей
+Добавлено: 0 | удалено: 1 | обновлено: 0 | изменено replace: 1 | изменено требований: 0
+Решения: DENIED=1 UNKNOWN=0 ALLOWED=0
+
+[DENIED] corp.test/auth@v1.0.0 (changed-replacement)
+  Изменился целевой модуль или каталог replace
+  Цепочка требований: demo.test/app -> corp.test/auth
+Код завершения: 2
+========== requirements-rewrite ==========
+GO-TRUST | сравнение зависимостей
+Добавлено: 0 | удалено: 0 | обновлено: 0 | изменено replace: 0 | изменено требований: 1
+Решения: DENIED=1 UNKNOWN=0 ALLOWED=0
+
+[DENIED] corp.test/auth@v1.0.0 (changed-requirements)
+  Изменился набор объявленных требований при неизменной версии модуля и пути replace
+  Цепочка требований: demo.test/app -> corp.test/auth
+Код завершения: 2
+========== safe-update ==========
+GO-TRUST | сравнение зависимостей
+Добавлено: 0 | удалено: 0 | обновлено: 1 | изменено replace: 1 | изменено требований: 0
+Решения: DENIED=0 UNKNOWN=0 ALLOWED=1
+
+[ALLOWED] corp.test/auth@v1.1.0 (trusted-module)
+  Модуль соответствует проверенным правилам политики
+  Цепочка требований: demo.test/app -> corp.test/auth
+Код завершения: 0
+========== transitive-denied ==========
+GO-TRUST | сравнение зависимостей
+Добавлено: 1 | удалено: 0 | обновлено: 1 | изменено replace: 1 | изменено требований: 0
+Решения: DENIED=1 UNKNOWN=0 ALLOWED=1
+
+[DENIED] evil.test/collector@v0.1.0 (denied-module)
+  Путь модуля запрещён политикой
+  Цепочка требований: demo.test/app -> corp.test/auth -> evil.test/collector
+
+[ALLOWED] corp.test/auth@v1.1.0 (trusted-module)
+  Модуль соответствует проверенным правилам политики
+  Цепочка требований: demo.test/app -> corp.test/auth
+Код завершения: 2
+========== unapproved-version ==========
+GO-TRUST | сравнение зависимостей
+Добавлено: 0 | удалено: 0 | обновлено: 1 | изменено replace: 1 | изменено требований: 0
+Решения: DENIED=1 UNKNOWN=0 ALLOWED=0
+
+[DENIED] corp.test/crypto@v1.1.0 (unapproved-version)
+  Версия v1.1.0 отсутствует в списке разрешённых
+  Цепочка требований: demo.test/app -> corp.test/crypto
+Код завершения: 2
+========== unchanged ==========
+GO-TRUST | сравнение зависимостей
+Добавлено: 0 | удалено: 0 | обновлено: 0 | изменено replace: 0 | изменено требований: 0
+Решения: DENIED=0 UNKNOWN=0 ALLOWED=0
+Изменений, требующих проверки, не обнаружено.
+Код завершения: 0
+========== unknown-module ==========
+GO-TRUST | сравнение зависимостей
+Добавлено: 1 | удалено: 0 | обновлено: 1 | изменено replace: 1 | изменено требований: 0
+Решения: DENIED=0 UNKNOWN=1 ALLOWED=1
+
+[UNKNOWN] partner.test/telemetry@v0.1.0 (unapproved-module)
+  Модуль не включён в список разрешённых и не запрещён явно
+  Цепочка требований: demo.test/app -> corp.test/auth -> partner.test/telemetry
+
+[ALLOWED] corp.test/auth@v1.1.0 (trusted-module)
+  Модуль соответствует проверенным правилам политики
+  Цепочка требований: demo.test/app -> corp.test/auth
+Код завершения: 0
